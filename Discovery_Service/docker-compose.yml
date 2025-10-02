@@ -1,0 +1,11 @@
+version: '3.5'
+
+services:
+  discovery:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: discovery_service
+    container_name: discovery_service
+    ports:
+      - "8761:8761"

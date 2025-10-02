@@ -1,0 +1,13 @@
+version: '3.5'
+
+services:
+  Employee_search:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: get_service
+    container_name: get_service
+    ports:
+      - "9091:9091"
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://host.docker.internal:8761/eureka

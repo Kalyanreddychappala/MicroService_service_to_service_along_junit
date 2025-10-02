@@ -1,0 +1,51 @@
+version: '3.5'
+
+services:
+  discovery_service:
+    build:
+      context: ./Discovery_Service/
+    image: discovery_service
+    container_name: discovery_service
+    ports:
+      - "8761:8761"
+    networks:
+      - cloudnetwork
+  
+  apigw:
+    build:
+      context: ./Apigw/
+    image: apigw
+    container_name: apigw
+    ports:
+      - "8080:8080"
+    networks:
+      - cloudnetwork
+    depends_on:
+      - discovery_service
+
+  Employee_registration_service:   # also fixed typo "serivce" → "service"
+    build:
+      context: ./Employee_Registration/
+    image: registration_service
+    container_name: registration_service
+    ports:
+      - "9090:9090"
+    networks:
+      - cloudnetwork
+    depends_on:
+      - discovery_service
+
+  Employee_search_service:
+    build:
+      context: ./Employee_Search/
+    image: search_service
+    container_name: search_service
+    ports:
+      - "9091:9091"
+    networks:
+      - cloudnetwork
+    depends_on:
+      - discovery_service
+
+networks:   # ✅ Correct indentation (same level as services)
+  cloudnetwork:
